@@ -1,0 +1,1133 @@
+/* Pinc'Open on the Unitree G1: page styles.
+   Loaded after bulma.min.css and bulma-carousel.min.css.
+   Layout started from the Academic Project Page Template (CC BY-SA 4.0).
+   Colours, type and buttons follow MobiLab's own pages (mobilab.joinville.udesc.br). */
+
+/* IBM Plex Sans and Mono, Newsreader: Latin subsets. SIL OFL 1.1, see ../fonts/OFL-*.txt */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/IBMPlexSans-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/IBMPlexMono-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/IBMPlexMono-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('../fonts/Newsreader-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* MobiLab palette: deep green ink, paper, one green accent */
+  --ink: #0a1c10;
+  --ink-rule: #1d3a26;
+  --ink-border: #4a6a54;
+  --on-ink: #f2f4f1;
+  --on-ink-body: #d5dad6;
+  --on-ink-muted: #a8b8ad;
+  --text-primary: #0a1c10;
+  --text-body: #3b423d;
+  --text-secondary: #555d57;
+  --primary-color: #1a4a24;   /* links on light */
+  --primary-hover: #0d2512;
+  --accent: #03b05a;
+  --accent-hover: #04c265;
+  --accent-text: #1a4a24;
+  --accent-tint: #e8f5ec;
+  --success: #1a4a24;
+  --background-primary: #ffffff;
+  --background-secondary: #f5f6f3;   /* paper */
+  --background-accent: #eceee9;
+  --border-color: #d9ddd6;
+  --border-radius: 6px;
+  --border-radius-lg: 6px;
+  --button-radius: 4px;
+  --transition: all 0.15s ease;
+  --measure: 46rem;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 17px;
+  background-color: var(--background-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--primary-color);
+}
+
+/* The link colour is close to the text colour, so links in running text are underlined */
+.content a:not(.button),
+.caption a,
+.section-lead a,
+.section-note a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.content,
+.section-lead {
+  color: var(--text-body);
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+strong {
+  color: inherit;
+}
+
+/* Dates and names that must not break at a hyphen */
+time,
+.nb {
+  white-space: nowrap;
+}
+
+/* Sections with an id are link targets */
+section[id],
+[id="run"],
+[id="one-gripper"] {
+  scroll-margin-top: 1rem;
+}
+
+
+/* ---- Skip link ---- */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 1001;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: var(--text-primary);
+  border-radius: var(--button-radius);
+  border: 1px solid var(--ink);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+
+/* ---- Buttons (MobiLab: green primary, outlined secondary, 4px corners) ---- */
+.button {
+  height: auto;
+  min-height: 48px;
+  padding: 0 26px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: var(--button-radius) !important;
+  border: 1px solid transparent;
+  box-shadow: none !important;
+  transition: var(--transition);
+}
+
+.button.is-primary-green {
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.button.is-primary-green:hover,
+.button.is-primary-green:focus {
+  background: var(--accent-hover);
+  color: var(--ink);
+}
+
+/* Secondary button on the dark header */
+.button.is-outline-ink {
+  background: transparent;
+  color: var(--on-ink);
+  border-color: var(--ink-border);
+}
+
+.button.is-outline-ink:hover,
+.button.is-outline-ink:focus {
+  background: transparent;
+  color: var(--on-ink);
+  border-color: var(--accent);
+}
+
+/* Secondary button on a light section */
+.button.is-outline-paper {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.button.is-outline-paper:hover,
+.button.is-outline-paper:focus {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
+}
+
+.button .icon svg,
+.copy-bibtex-btn svg,
+.scroll-to-top svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.link-block a {
+  margin: 7px 5px;
+}
+
+
+/* ---- Page header (dark green band, as on MobiLab's pages) ---- */
+.hero {
+  position: relative;
+}
+
+.hero.is-ink {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.hero-body {
+  padding: 4.5rem 1.5rem 3rem;
+}
+
+.publication-title {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.5rem, 5.4vw, 4.25rem) !important;
+  letter-spacing: -0.02em;
+  color: var(--on-ink) !important;
+  margin-bottom: 1.25rem !important;
+  line-height: 1.04 !important;
+  text-wrap: balance;
+}
+
+.project-subtitle {
+  font-size: clamp(1.06rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--on-ink-body);
+  max-width: 42rem;
+  margin: 0 auto 1.75rem;
+  text-wrap: balance;
+}
+
+.publication-authors {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--on-ink-body);
+  margin-bottom: 1.5rem;
+  text-wrap: balance;
+}
+
+.publication-authors a {
+  color: var(--on-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.publication-authors a:hover {
+  color: var(--accent);
+}
+
+.author-block {
+  display: block;
+}
+
+/* The fork attribution: a mono label, as the eyebrow lines on MobiLab's pages */
+.fork-note {
+  display: inline-block;
+  margin: 0 auto 2rem;
+  padding: 0.55rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-ink-body);
+  border: 1px solid var(--ink-rule);
+  border-radius: var(--button-radius);
+  text-wrap: balance;
+}
+
+.fork-note a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fork-note a:hover {
+  color: var(--accent-hover);
+}
+
+
+/* ---- Teaser ---- */
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3.5rem;
+}
+
+.teaser video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink-rule);
+  border-radius: var(--border-radius-lg);
+  background: #000;
+}
+
+.teaser .caption {
+  color: var(--on-ink-muted);
+}
+
+
+/* ---- Sections ---- */
+.section {
+  padding: 3.5rem 1.5rem;
+}
+
+.section.is-alt {
+  background: var(--background-secondary);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.title.is-3 {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 2rem !important;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.title.is-3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* One width for running text. Figures, diagrams and card rows use the full container. */
+.measure,
+.section-lead,
+.section-note {
+  max-width: var(--measure);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-lead {
+  margin-bottom: 2rem;
+}
+
+.section-note {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.content h3,
+.card-link h3 {
+  font-family: var(--font-sans);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.content strong,
+.content table th,
+.table,
+.table th {
+  color: var(--text-primary);
+}
+
+.content li + li {
+  margin-top: 0.5em;
+}
+
+.content ol {
+  margin-left: 1.5em;
+}
+
+.content ul {
+  margin-left: 1.5em;
+}
+
+
+/* ---- Captions: one style for every figure ---- */
+.caption {
+  margin: 0.75rem auto 0;
+  max-width: 40rem;
+  font-size: 0.9rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-align: center;
+  text-wrap: balance;
+}
+
+
+/* ---- Cards that link somewhere ---- */
+.card-link {
+  display: block;
+  height: 100%;
+  padding: 1.25rem 1.4rem;
+  background: var(--background-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.card-link:hover {
+  border-color: var(--ink);
+  color: var(--text-primary);
+}
+
+.card-link h3 {
+  color: var(--text-primary);
+}
+
+.card-link p {
+  color: var(--text-body);
+}
+
+.card-link p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.card-meta {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+
+/* ---- Carousel ---- */
+.results-carousel {
+  overflow: hidden;
+  overflow: clip;
+  padding: 0 0 0.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.results-carousel .slider-item {
+  min-width: 0;
+}
+
+.results-carousel .item {
+  margin: 0.5rem 1.25rem;
+  padding: 1.5rem;
+  background: var(--background-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+}
+
+.results-carousel .item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  border-radius: var(--border-radius);
+}
+
+.results-carousel .slider-pagination {
+  display: flex;
+  position: static;
+  padding: 0.5rem 1rem 0;
+}
+
+.slider-pagination .slider-page {
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  background: #b4bbb2;
+  box-shadow: none;
+  transition: var(--transition);
+}
+
+.slider-pagination .slider-page:hover {
+  background: var(--text-secondary);
+  transform: none;
+}
+
+.slider-pagination .slider-page.is-active {
+  background: var(--text-primary);
+  transform: scale(1.3);
+}
+
+.slider-navigation-next,
+.slider-navigation-previous {
+  border: 1px solid var(--border-color);
+  box-shadow: none;
+  color: var(--ink);
+  /* centre on the image, not on the image plus caption and dots */
+  top: calc(50% - 2rem);
+}
+
+.slider-navigation-next:hover,
+.slider-navigation-previous:hover {
+  transform: none;
+  border-color: var(--ink);
+}
+
+
+/* ---- Tables ---- */
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.table {
+  width: 100%;
+  background: var(--background-primary);
+}
+
+.is-alt .table {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.is-alt .content .table tr:last-child th,
+.is-alt .content .table tr:last-child td {
+  border-bottom-width: 0;
+}
+
+.table th[scope="row"] {
+  white-space: nowrap;
+}
+
+
+/* ---- Signal path from the controller to the gripper ---- */
+.flow {
+  display: flex;
+  align-items: stretch;
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+
+.flow li {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--background-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.flow li.ours {
+  border: 1px solid var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--accent-tint);
+}
+
+.flow li + li {
+  margin-left: 2.25rem;
+  position: relative;
+}
+
+.flow li + li::before {
+  content: "\2192";
+  position: absolute;
+  left: -2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.75rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.flow strong,
+.flow span {
+  display: block;
+}
+
+.flow span {
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.flow code {
+  padding: 0.1em 0.3em;
+  font-size: 0.8rem;
+}
+
+.flow-tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+
+
+/* ---- Code ---- */
+code {
+  background: var(--background-accent) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.86em;
+  border-radius: 3px;
+  padding: 0.12em 0.35em;
+}
+
+.is-alt code {
+  background: #e4e7e0 !important;
+}
+
+/* Inline code is short here: commands, file names, topic names. Keep each on one line. */
+:not(pre) > code {
+  white-space: nowrap;
+}
+
+/* Command blocks: dark green, as the dark bands on MobiLab's pages */
+pre {
+  background: var(--ink) !important;
+  color: var(--on-ink) !important;
+  border: 0 !important;
+  border-radius: var(--border-radius) !important;
+  padding: 1.1rem 1.25rem !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.85rem !important;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+pre code,
+.is-alt pre code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0;
+  font-size: 1em;
+}
+
+/* A remark that the reader should not miss */
+.note {
+  padding: 0.9rem 1.1rem;
+  background: var(--accent-tint);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.note code {
+  background: rgb(255 255 255 / 0.75) !important;
+}
+
+
+/* ---- Citation block ---- */
+.bibtex-block {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: var(--background-primary);
+  overflow: hidden;
+}
+
+.bibtex-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.6rem 0.5rem 1.25rem;
+  background: var(--ink);
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+.bibtex-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--on-ink-muted);
+}
+
+.bibtex-block pre {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bibtex-block pre code {
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+
+.copy-bibtex-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.copy-bibtex-btn:hover {
+  background: var(--accent-hover);
+}
+
+/* After :hover on purpose: the confirmation must show while the pointer is still on the button */
+.copy-bibtex-btn.copied,
+.copy-bibtex-btn.copied:hover {
+  background: var(--on-ink);
+}
+
+
+/* ---- Videos and photos ---- */
+.bench-video {
+  margin: 2.5rem auto;
+  text-align: center;
+}
+
+.bench-video video {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--border-radius-lg);
+  background: var(--background-accent);
+}
+
+.gallery-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+  background: var(--background-accent);
+}
+
+.gallery-video {
+  margin-bottom: 2rem;
+}
+
+.gallery-row .gallery-video {
+  margin-bottom: 0;
+}
+
+.figure-row {
+  margin-top: 1.5rem;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: #fff;
+}
+
+.photo img.is-contained {
+  object-fit: contain;
+}
+
+
+/* ---- Status ---- */
+.status-card {
+  height: 100%;
+  padding: 1.5rem;
+  background: var(--background-primary);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--border-radius);
+}
+
+.status-card.is-open {
+  border-top-color: #8f9891;
+}
+
+.status-card ul {
+  margin-top: 0.75rem;
+  margin-left: 1.25em;
+}
+
+.status-card li {
+  font-size: 0.95rem;
+}
+
+
+/* ---- Footer ---- */
+.footer {
+  background: var(--ink);
+  padding: 3rem 1.5rem 3.5rem;
+}
+
+.footer .content {
+  max-width: var(--measure);
+  color: var(--on-ink-muted);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.footer .footer-lab {
+  font-size: 0.95rem;
+  color: var(--on-ink-body);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+.footer strong {
+  color: var(--on-ink);
+}
+
+.footer a,
+.footer .content a:not(.button) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: var(--transition);
+}
+
+.footer a:hover {
+  color: var(--accent-hover);
+}
+
+.footer-links {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+}
+
+
+/* ---- Scroll to top ---- */
+.scroll-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 46px;
+  height: 46px;
+  background: var(--ink);
+  color: var(--on-ink);
+  border: 1px solid var(--ink-border);
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.scroll-to-top:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.scroll-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* ---- Keyboard focus ---- */
+a:focus-visible,
+button:focus-visible,
+.button:focus-visible,
+.slider:focus-visible,
+video:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.card-link:focus-visible {
+  outline-offset: 3px;
+}
+
+
+/* ---- Tablets and phones ---- */
+@media screen and (min-width: 1024px) {
+  /* Same width as the videos in the sections below */
+  .teaser .hero-body {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  /* Signal path, top to bottom: four boxes side by side need the full desktop width */
+  .flow {
+    flex-direction: column;
+    max-width: 30rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .flow li + li {
+    margin: 2rem 0 0;
+  }
+
+  .flow li + li::before {
+    content: "\2193";
+    left: 50%;
+    top: -1rem;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .hero-body {
+    padding: 2.5rem 1.5rem 2rem;
+  }
+
+  .teaser .hero-body {
+    padding-bottom: 2.5rem;
+  }
+
+  .section {
+    padding: 2.75rem 1.5rem;
+  }
+
+  .publication-authors {
+    font-size: 0.95rem;
+  }
+
+  .fork-note {
+    font-size: 0.72rem;
+  }
+
+  .columns:not(.gallery-row) > .column + .column {
+    padding-top: 0.25rem;
+  }
+
+  .figure-row > .column + .column {
+    padding-top: 1rem;
+  }
+
+  /* Side room so the round arrows do not sit on the picture */
+  .results-carousel .item {
+    margin: 0.5rem 0.25rem;
+    padding: 0.75rem 1.75rem 1rem;
+  }
+
+  .slider-navigation-next,
+  .slider-navigation-previous {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Topic table: one block per row instead of three squeezed columns */
+  .topic-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .topic-table tr {
+    display: block;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .topic-table td {
+    display: block;
+    border: 0 !important;
+    padding: 0.15rem 0 !important;
+  }
+
+  .topic-table td:first-child {
+    font-weight: 600;
+  }
+
+  .table th[scope="row"] {
+    white-space: normal;
+  }
+
+  /* Portrait videos: a strip to swipe through, with the next one showing at the edge */
+  .columns.gallery-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.75rem;
+    margin: 0;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .columns.gallery-row > .column {
+    flex: 0 0 62%;
+    padding: 0;
+    scroll-snap-align: start;
+  }
+
+  .bibtex-block pre {
+    padding: 1rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  .scroll-to-top {
+    bottom: 1rem;
+    right: 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .link-block {
+    display: block;
+  }
+
+  .link-block a {
+    margin: 4px 0;
+  }
+
+  .button {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    white-space: normal;
+    justify-content: center;
+  }
+
+  /* Keep icon and label together when a long label wraps */
+  .button .icon {
+    flex-shrink: 0;
+  }
+
+  .button > span:last-child {
+    flex: 0 1 auto;
+  }
+}
+
+
+/* ---- Reduced motion ----
+   Durations are shortened, not removed: the carousel waits for transitionend. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ---- Print ---- */
+@media print {
+  .scroll-to-top,
+  .skip-link,
+  .slider-navigation-next,
+  .slider-navigation-previous,
+  .copy-bibtex-btn {
+    display: none !important;
+  }
+
+  .button {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    border-color: var(--text-primary) !important;
+  }
+
+  .hero.is-ink,
+  .footer,
+  pre {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+  }
+
+  .publication-title,
+  .project-subtitle,
+  .publication-authors,
+  .publication-authors a,
+  .fork-note,
+  .teaser .caption {
+    color: var(--text-primary) !important;
+  }
+
+  .footer .content,
+  .footer .footer-lab,
+  .footer strong,
+  .footer a {
+    color: var(--text-primary);
+  }
+}

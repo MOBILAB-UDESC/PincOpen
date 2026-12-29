@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
+# Modelled on the gripper test client in unitreerobotics/dex1_1_service
+# (test/test_gripper.cpp, built as test_dex1_1_gripper_server):
+# https://github.com/unitreerobotics/dex1_1_service, BSD 3-Clause License.
+# Copyright (c) 2016-2025 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics").
+# License text: LICENSES/BSD-3-Clause-Unitree.txt at the repository root.
 """Dex1 gripper test client: a Python port of dex1_1_service's test_dex1_1_gripper_server.
 
-Talks only DDS, so it works the same against a real Dex1_1 or the PincOpen bridge.
+Talks only DDS, so it works the same against a real Dex1-1 or the Pinc'Open bridge.
+It waits for the first state message, so start the server before this client.
 
   python test_dex1_sweep.py --watch          # print rt/dex1/<side>/state, send nothing
-  python test_dex1_sweep.py                  # sine sweep, q = 3.0 +/- 2.5 rad over 3 s
+  python test_dex1_sweep.py                  # sine sweep, q = 3.0 +/- 2.5 rad, 3 s period
   python test_dex1_sweep.py --q 0            # hold one position (0 = closed, 5.4 = open)
+
+Stop it with Ctrl+C.
 """
 
 import argparse
@@ -30,15 +38,21 @@ def main():
     args = parser.parse_args()
 
     ChannelFactoryInitialize(args.domain, args.network)
+    # A callback, not state_sub.Read(0.0): cyclonedds treats a zero timeout as "wait forever",
+    # which would freeze the loop below whenever the server stops publishing.
+    latest = {}
+
+    def on_state(msg):
+        if msg.states:
+            latest["state"] = msg.states[0]
+
     state_sub = ChannelSubscriber(f"rt/dex1/{args.side}/state", MotorStates_)
-    state_sub.Init()
+    state_sub.Init(on_state, 10)
 
     print(f"Waiting for rt/dex1/{args.side}/state ...")
-    state = None
-    while state is None:
-        msg = state_sub.Read(1.0)
-        if msg is not None and msg.states:
-            state = msg.states[0]
+    while "state" not in latest:
+        time.sleep(0.05)
+    state = latest["state"]
     print(f"{args.side} gripper at q = {state.q:.3f}")
 
     cmd_pub = None
@@ -50,15 +64,14 @@ def main():
         cmd.cmds[0].kp = 5.0
         cmd.cmds[0].kd = 0.05
 
-    # start the sine at the current position, like the C++ test
-    phase = math.asin(max(-1.0, min(1.0, (state.q - args.center) / args.amplitude)))
-    t0 = time.monotonic() - phase * args.period / (2 * math.pi)
+    if args.q is None and not args.watch:
+        # start the sine at the current position, as Unitree's C++ test does
+        phase = math.asin(max(-1.0, min(1.0, (state.q - args.center) / args.amplitude)))
+        t0 = time.monotonic() - phase * args.period / (2 * math.pi)
 
     try:
         while True:
-            msg = state_sub.Read(0.0)
-            if msg is not None and msg.states:
-                state = msg.states[0]
+            state = latest["state"]
             line = f"\rq={state.q:6.3f} dq={state.dq:7.3f} tau={state.tau_est:6.3f} lost={state.lost}"
             if cmd_pub is not None:
                 if args.q is not None:

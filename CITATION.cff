@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use the G1 wrist adapter or the Dex1-1 DDS bridge, please cite this repository and credit the original Pinc'Open by Pollen Robotics."
+title: "Pinc'Open on the Unitree G1: A Wrist Adapter and Dex1 DDS Bridge"
+abstract: "Fork of Pinc'Open by Pollen Robotics, maintained by MobiLab, the Autonomous Systems and Mobile Robotics Laboratory at Santa Catarina State University (UDESC), Joinville, Brazil. It adds a 3D-printed adapter for the Unitree G1 wrist clamp and a DDS bridge that makes the gripper answer like a Unitree Dex1-1. Project website: https://mobilab.joinville.udesc.br/PincOpen/"
+type: software
+authors:
+  - name: "MobiLab UDESC"
+    city: "Joinville"
+    country: "BR"
+    website: "https://mobilab.joinville.udesc.br"
+repository-code: "https://github.com/MOBILAB-UDESC/PincOpen"
+license: CC-BY-SA-4.0
+date-released: "2026-12-28"
+keywords:
+  - gripper
+  - Unitree G1
+  - Dex1-1
+  - DDS
+  - teleoperation
+  - open hardware
+references:
+  - type: software
+    title: "Pinc'Open"
+    authors:
+      - name: "Pollen Robotics"
+    repository-code: "https://github.com/pollen-robotics/PincOpen"
+    license: CC-BY-SA-4.0

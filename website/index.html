@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Pinc'Open on the Unitree G1 | MobiLab UDESC</title>
+  <meta name="description" content="An open-source wrist adapter and DDS bridge that let Pollen Robotics' low-cost Pinc'Open gripper replace the Dex1-1 gripper on a Unitree G1 humanoid. A fork by MobiLab UDESC.">
+  <meta name="keywords" content="Pinc'Open, Pollen Robotics, Unitree G1, Dex1-1, robot gripper, humanoid robot, teleoperation, DDS, 3D printing, Feetech STS3215, open-source hardware">
+  <meta name="author" content="MobiLab UDESC">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mobilab.joinville.udesc.br/PincOpen/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MobiLab UDESC">
+  <meta property="og:title" content="Pinc'Open on the Unitree G1">
+  <meta property="og:description" content="An open-source wrist adapter and DDS bridge that let Pollen Robotics' low-cost Pinc'Open gripper replace the Dex1-1 gripper on a Unitree G1 humanoid. A fork by MobiLab UDESC.">
+  <meta property="og:url" content="https://mobilab.joinville.udesc.br/PincOpen/">
+  <meta property="og:image" content="https://mobilab.joinville.udesc.br/PincOpen/static/images/social_preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Title card: Pinc'Open on the Unitree G1, wrist adapter and Dex1 DDS bridge, beside a photo of the Pinc'Open gripper mounted on the wrist of a Unitree G1">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a1c10">
+
+  <link rel="icon" href="static/images/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="static/images/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+
+  <link rel="preload" href="static/fonts/IBMPlexSans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/fonts/Newsreader-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Pinc'Open on the Unitree G1",
+    "description": "Wrist adapter and Dex1 DDS bridge for using Pollen Robotics' Pinc'Open gripper on a Unitree G1. A fork of pollen-robotics/PincOpen.",
+    "url": "https://mobilab.joinville.udesc.br/PincOpen/",
+    "image": "https://mobilab.joinville.udesc.br/PincOpen/static/images/social_preview.jpg",
+    "codeRepository": "https://github.com/MOBILAB-UDESC/PincOpen",
+    "programmingLanguage": "Python",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "isBasedOn": "https://github.com/pollen-robotics/PincOpen",
+    "author": {
+      "@type": "Organization",
+      "name": "MobiLab UDESC",
+      "alternateName": "Autonomous Systems and Mobile Robotics Laboratory",
+      "url": "https://mobilab.joinville.udesc.br",
+      "parentOrganization": {
+        "@type": "CollegeOrUniversity",
+        "name": "Santa Catarina State University (UDESC)"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Icons: Font Awesome Free 5.15.1 by @fontawesome, https://fontawesome.com, CC BY 4.0 -->
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <main id="main-content">
+
+  <section class="hero page-header is-ink">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <h1 class="title is-1 publication-title">Pinc'Open on the Unitree G1</h1>
+        <p class="project-subtitle">A 3D-printed wrist adapter and a software bridge that let Pollen Robotics' open-source Pinc'Open gripper replace Unitree's <span class="nb">Dex1-1</span> gripper</p>
+        <p class="publication-authors">
+          <span class="author-block"><a href="https://mobilab.joinville.udesc.br" target="_blank" rel="noopener">MobiLab</a>, Autonomous Systems and Mobile Robotics Laboratory</span>
+          <span class="author-block">Santa Catarina State University (UDESC), Joinville, Brazil</span>
+        </p>
+        <p class="fork-note">A fork of <a href="https://github.com/pollen-robotics/PincOpen" target="_blank" rel="noopener">Pinc'Open</a> by <a href="https://www.pollen-robotics.com" target="_blank" rel="noopener">Pollen Robotics</a></p>
+
+        <div class="hero-links">
+          <span class="link-block">
+            <a href="https://github.com/MOBILAB-UDESC/PincOpen" target="_blank" rel="noopener" class="button is-normal is-primary-green">
+              <span class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span><span>Code</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/cad/stl/Interface_G1.stl" target="_blank" rel="noopener" class="button is-normal is-outline-ink">
+              <span class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path d="M239.1 6.3l-208 78c-18.7 7-31.1 25-31.1 45v225.1c0 18.2 10.3 34.8 26.5 42.9l208 104c13.5 6.8 29.4 6.8 42.9 0l208-104c16.3-8.1 26.5-24.8 26.5-42.9V129.3c0-20-12.4-37.9-31.1-44.9l-208-78C262 2.2 250 2.2 239.1 6.3zM256 68.4l192 72v1.1l-192 78-192-78v-1.1l192-72zm32 356V275.5l160-65v133.9l-160 80z"/></svg></span><span>Adapter STL</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/docs/g1_dex1_teleop.md" target="_blank" rel="noopener" class="button is-normal is-outline-ink">
+              <span class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 448 512"><path d="M448 360V24c0-13.3-10.7-24-24-24H96C43 0 0 43 0 96v320c0 53 43 96 96 96h328c13.3 0 24-10.7 24-24v-16c0-7.5-3.5-14.3-8.9-18.7-4.2-15.4-4.2-59.3 0-74.7 5.4-4.3 8.9-11.1 8.9-18.6zM128 134c0-3.3 2.7-6 6-6h212c3.3 0 6 2.7 6 6v20c0 3.3-2.7 6-6 6H134c-3.3 0-6-2.7-6-6v-20zm0 64c0-3.3 2.7-6 6-6h212c3.3 0 6 2.7 6 6v20c0 3.3-2.7 6-6 6H134c-3.3 0-6-2.7-6-6v-20zm253.4 250H96c-17.7 0-32-14.3-32-32 0-17.6 14.4-32 32-32h285.4c-1.9 17.1-1.9 46.9 0 64z"/></svg></span><span>G1 teleoperation guide</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/docs/PincOpen_Assembly_Instructions.pdf" target="_blank" rel="noopener" class="button is-normal is-outline-ink">
+              <span class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 384 512"><path d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"/></svg></span><span>Pollen gripper assembly instructions</span>
+            </a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser video -->
+  <section class="hero teaser is-ink">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <figure>
+          <video poster="static/images/teaser_poster.jpg" width="1280" height="720" autoplay controls muted loop playsinline preload="metadata" aria-label="An operator in a VR headset teleoperates a Unitree G1, which takes an apple with the Pinc'Open gripper and lifts it">
+            <source src="static/videos/g1_teleop_apple_take2.mp4" type="video/mp4">
+          </video>
+          <figcaption class="caption">A teleoperated Unitree G1 takes an apple with Pinc'Open on its right wrist, lifts it and lets go.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="section is-alt" id="overview">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Overview</h2>
+      <div class="content measure">
+        <p>
+          Pinc'Open is an open-source parallel gripper from Pollen Robotics, derived from the gripper of their Reachy 2 robot. Its structural parts are 3D printed, a single Feetech STS3215 serial bus servo drives it, and Pollen puts the cost of parts at about €25. Pollen provides a mount for the <span class="nb">SO-ARM100</span> arm. This fork adapts the gripper to the Unitree G1 humanoid, where it takes the place of the <span class="nb">Dex1-1</span>, Unitree's own parallel gripper for the G1.
+        </p>
+        <p>
+          The adaptation has two parts. A printed adapter replaces the <span class="nb">SO-ARM100</span> mount and plugs into the G1's wrist clamp. A Python bridge exposes the gripper on the same DDS topics as Unitree's Dex1 service (DDS is the publish-subscribe middleware the G1 uses), so software written for the Dex1 can drive Pinc'Open.
+        </p>
+        <p>
+          With the bridge running on the robot, an operator with a PICO headset and controller can grasp and lift an object through xr_teleoperate, Unitree's XR teleoperation software. Upstream xr_teleoperate waits for both the left and the right gripper before it starts, so a single Pinc'Open needs a branch of our fork. The <a href="#one-gripper">note in the bridge section</a> has the details.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contributions -->
+  <section class="section" id="adds">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">What this fork adds</h2>
+      <div class="columns">
+        <div class="column">
+          <a class="card-link" href="#adapter">
+            <h3>Wrist adapter</h3>
+            <p>One printed part combines the G1 wrist plug with a plate that matches Pinc'Open's mounting holes. The rest of the gripper is unchanged.</p>
+          </a>
+        </div>
+        <div class="column">
+          <a class="card-link" href="#bridge">
+            <h3>Dex1 bridge</h3>
+            <p>A DDS server that converts Dex1 commands to servo positions, with calibration, a sweep test and a test notebook.</p>
+          </a>
+        </div>
+        <div class="column">
+          <a class="card-link" href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/docs/g1_dex1_teleop.md" target="_blank" rel="noopener">
+            <h3>G1 teleoperation guide</h3>
+            <p>The steps from reaching the robot's computer to teleoperation with a PICO controller: installing the bridge, calibration and a DDS smoke test. Some steps have no tested public command yet, and the guide says which.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adapter -->
+  <section class="section is-alt" id="adapter">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Wrist adapter</h2>
+      <p class="section-lead">
+        Unitree publishes no drawing of the G1 wrist socket. We kept the plug from <a href="https://huggingface.co/datasets/lerobot/unitree-g1-hardware-modifications" target="_blank" rel="noopener">LeRobot's G1 hardware modifications</a> unchanged and modelled a new plate for Pinc'Open in CadQuery. <a href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/cad/g1/build_interface_g1.py" target="_blank" rel="noopener">A script</a> merges the two into one printable solid. The adapter is for the G1 wrist that holds the hand in a clamp.
+      </p>
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item">
+          <img src="static/images/g1_wrist_mount.webp" width="1152" height="640" alt="Pinc'Open mounted on the right wrist of a Unitree G1, seen from the front and from the side, with the round adapter plate between them">
+          <p class="caption">Mounted on our G1. The round plate between the wrist and the gripper is the adapter.</p>
+        </div>
+        <div class="item">
+          <img src="static/images/g1_interface_preview.webp" width="1800" height="640" loading="lazy" decoding="async" alt="Three renders of the adapter: the plug side, the gripper side, and mounted on the back of Pinc'Open">
+          <p class="caption">The adapter from the plug side and the gripper side, and mounted on Pinc'Open.</p>
+        </div>
+        <div class="item">
+          <img src="static/images/g1_interface_drawing.webp" width="1650" height="825" loading="lazy" decoding="async" alt="Dimensioned drawing of the adapter: a 56 by 8 mm round plate with four screw holes on a 44 by 11.2 mm rectangle">
+          <p class="caption">Main dimensions, in millimetres. The build script regenerates this drawing. <a href="static/images/g1_interface_drawing.webp" target="_blank" rel="noopener">Open at full size</a></p>
+        </div>
+      </div>
+      <div class="content table-scroll measure">
+        <table class="table">
+          <tbody>
+            <tr><th scope="row">Size</th><td>56 × 29.5 × 56 mm, one solid</td></tr>
+            <tr><th scope="row">Gripper side</th><td>4 holes on a 44.0 × 11.2 mm rectangle, 2.5 × 8 mm self-tapping screws</td></tr>
+            <tr><th scope="row">Robot side</th><td>28.0 × 49.6 mm plug, held by the wrist clamp</td></tr>
+            <tr><th scope="row">Print</th><td>PETG or ASA, 100% infill, plate on the bed, no support</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="has-text-centered"><a class="button is-outline-paper" href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/docs/g1_wrist_interface.md" target="_blank" rel="noopener">Dimensions, wiring and assembly notes</a></p>
+    </div>
+  </section>
+
+  <!-- Bridge -->
+  <section class="section" id="bridge">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Dex1 bridge</h2>
+      <p class="section-lead">
+        The bridge runs on the G1's onboard computer. The highlighted step is the part this fork adds. xr_teleoperate publishes the same commands and reads the same state as it would with a <span class="nb">Dex1-1</span>.
+      </p>
+      <ol class="flow">
+        <li><strong>PICO controller</strong><span>trigger, over Wi-Fi</span></li>
+        <li><strong>xr_teleoperate</strong><span><code>teleop_hand_and_arm.py</code> run with <code>--ee dex1</code></span></li>
+        <li class="ours"><strong>Dex1 bridge <em class="flow-tag">this fork</em></strong><span>DDS in, serial out, 200 Hz loop</span></li>
+        <li><strong>Pinc'Open</strong><span>STS3215 servo, through a USB bus adapter</span></li>
+      </ol>
+      <div class="content measure">
+        <div class="table-scroll">
+          <table class="table topic-table">
+            <thead><tr><th scope="col">Direction</th><th scope="col">Topic</th><th scope="col">Content</th></tr></thead>
+            <tbody>
+              <tr><td>Command</td><td><code>rt/dex1/&lt;side&gt;/cmd</code></td><td>Target position <code>q</code>: 0 rad closed, 5.4 rad fully open</td></tr>
+              <tr><td>State</td><td><code>rt/dex1/&lt;side&gt;/state</code></td><td>Position, speed and an approximate torque</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The servo runs its own position loop, so the bridge ignores the gains and torque in a Dex1 command. If commands stop for one second, the gripper holds its position.
+        </p>
+        <p class="note" id="one-gripper">
+          The bridge speaks the unmodified <span class="nb">Dex1-1</span> DDS protocol, so <span class="nb">Dex1-1</span> clients need no changes to talk to it. One caveat: upstream xr_teleoperate waits for both the left and the right gripper before it starts. With a single Pinc'Open, use the <code>dex1-one-gripper</code> branch of <a href="https://github.com/MOBILAB-UDESC/xr_teleoperate/tree/dex1-one-gripper" target="_blank" rel="noopener">our xr_teleoperate fork</a> (proposed in <a href="https://github.com/MOBILAB-UDESC/xr_teleoperate/pull/1" target="_blank" rel="noopener">pull request 1</a> against that fork's <code>independent-dex3</code> branch; not yet on its <code>main</code> and not in Unitree's repository), or fit a second Pinc'Open and run one bridge per side.
+        </p>
+      </div>
+      <figure class="bench-video">
+        <video poster="static/images/bench_poster.jpg" width="640" height="576" controls muted loop playsinline preload="none" aria-label="The Pinc'Open gripper opening and closing on a desk">
+          <source src="static/videos/pincopen_open_close.mp4" type="video/mp4">
+        </video>
+        <figcaption class="caption">Our printed Pinc'Open on the bench, driven by one Feetech STS3215 servo.</figcaption>
+      </figure>
+      <div class="content measure">
+        <h3 id="run">Run it</h3>
+        <p>
+          Set up the Python environment as described in the <a href="https://github.com/MOBILAB-UDESC/PincOpen#use-it-as-a-unitree-dex1-gripper" target="_blank" rel="noopener">README</a>. Then calibrate once per gripper and start the server.
+        </p>
+<pre><code>source .venv-dex1/bin/activate
+cd dex1_bridge
+python pincopen_dex1_server.py --calibrate --port /dev/ttyACM0 --motor-id 6
+python pincopen_dex1_server.py --port /dev/ttyACM0 --side right -n eth0</code></pre>
+        <ul>
+          <li><code>/dev/ttyACM0</code> and <code>eth0</code> are the serial port and the network interface of the G1's onboard computer. On another machine, use its own port and interface.</li>
+          <li><code>--motor-id 6</code> is the servo's bus ID (6 if you followed Pollen's motor setup). It is saved in <code>calibration.json</code>, so later commands do not need it.</li>
+          <li>The <code>calibration.json</code> in the repository belongs to MobiLab's gripper. Calibrate yours before the first run.</li>
+          <li>On the G1 we ran the bridge in the conda environment that xr_teleoperate uses, not in <code>.venv-dex1</code>. The <a href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/docs/g1_dex1_teleop.md" target="_blank" rel="noopener">G1 teleoperation guide</a> has those steps.</li>
+        </ul>
+        <p>
+          To check the whole path, run the sine sweep from a second terminal. It moves the jaws through nearly the full stroke, so keep fingers and objects clear.
+        </p>
+<pre><code>source .venv-dex1/bin/activate
+cd dex1_bridge
+python test_dex1_sweep.py -n eth0</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Build one -->
+  <section class="section is-alt" id="build">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Build one</h2>
+      <div class="content measure">
+        <ol>
+          <li>Build the gripper from Pollen Robotics' <a href="https://github.com/pollen-robotics/PincOpen#bom-bill-of-materials" target="_blank" rel="noopener">bill of materials</a> and <a href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/docs/PincOpen_Assembly_Instructions.pdf" target="_blank" rel="noopener">assembly instructions</a>. Configure the servo before assembly, as <a href="https://github.com/pollen-robotics/PincOpen#configure-the-motor-before-assembly" target="_blank" rel="noopener">Pollen's README</a> describes. Leave out the <span class="nb">SO-ARM100</span> interface part. The adapter replaces it.</li>
+          <li>Print <a href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/cad/stl/Interface_G1.stl" target="_blank" rel="noopener">Interface_G1.stl</a> and fix it to the back of the gripper with four 2.5 × 8 mm self-tapping screws.</li>
+          <li>Fit the plug in the G1's wrist clamp. Power the servo from the G1's 12 V XT30 output (through a converter set to 7.4 V for a 7.4 V servo) and connect the bus adapter by USB to the onboard computer. The wrist's own hand connector stays unused. The <a href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/docs/g1_wrist_interface.md" target="_blank" rel="noopener">wrist interface notes</a> have the details.</li>
+          <li>Calibrate the gripper and <a href="#run">start the bridge</a>, then follow the <a href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/docs/g1_dex1_teleop.md" target="_blank" rel="noopener">G1 teleoperation guide</a>.</li>
+        </ol>
+      </div>
+      <div class="columns figure-row">
+        <div class="column"><figure class="photo">
+          <img class="is-contained" src="static/images/pincopen_cad.webp" width="1400" height="892" decoding="async" alt="CAD view of the Pinc'Open gripper with its servo on top">
+          <figcaption class="caption">The Pinc'Open gripper. CAD by Pollen Robotics, <span class="nb">CC BY-SA 4.0</span>.</figcaption>
+        </figure></div>
+        <div class="column"><figure class="photo">
+          <img src="static/images/pincopen_assembled.webp" width="899" height="640" decoding="async" alt="Assembled Pinc'Open gripper, printed in black, on a dark desk with its servo on top">
+          <figcaption class="caption">Our Pinc'Open after assembly.</figcaption>
+        </figure></div>
+        <div class="column"><figure class="photo">
+          <img src="static/images/pincopen_setup.webp" width="1200" height="962" decoding="async" alt="Printed Pinc'Open gripper wired to a Waveshare bus servo adapter">
+          <figcaption class="caption">Our printed gripper wired to a Waveshare bus servo adapter.</figcaption>
+        </figure></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos -->
+  <section class="section" id="videos">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Videos</h2>
+      <figure class="gallery-video">
+        <video poster="static/images/g1_teleop_apple_take1_poster.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="An operator teleoperates a Unitree G1 as it takes an apple and lifts it">
+          <source src="static/videos/g1_teleop_apple_take1.mp4" type="video/mp4">
+        </video>
+        <figcaption class="caption">A second run: the operator closes the gripper on the apple and lifts it.</figcaption>
+      </figure>
+      <div class="columns gallery-row">
+        <div class="column"><figure class="gallery-video">
+          <video poster="static/images/g1_wrist_mount_poster.jpg" width="576" height="1024" controls muted loop playsinline preload="none" aria-label="Close view of Pinc'Open mounted on a Unitree G1 wrist">
+            <source src="static/videos/g1_wrist_mount.mp4" type="video/mp4">
+          </video>
+          <figcaption class="caption">The gripper on the G1 wrist, up close.</figcaption>
+        </figure></div>
+        <div class="column"><figure class="gallery-video">
+          <video poster="static/images/g1_gantry_overview_poster.jpg" width="576" height="1024" controls muted loop playsinline preload="none" aria-label="Unitree G1 hanging from a gantry with Pinc'Open on its right wrist">
+            <source src="static/videos/g1_gantry_overview.mp4" type="video/mp4">
+          </video>
+          <figcaption class="caption">The G1 on its gantry, with Pinc'Open on the right wrist.</figcaption>
+        </figure></div>
+        <div class="column"><figure class="gallery-video">
+          <video poster="static/images/pincopen_bench_test_poster.jpg" width="576" height="1024" controls muted loop playsinline preload="none" aria-label="Pinc'Open opening and closing on a desk beside a power supply">
+            <source src="static/videos/pincopen_bench_test.mp4" type="video/mp4">
+          </video>
+          <figcaption class="caption">Bench test from a laboratory power supply.</figcaption>
+        </figure></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status -->
+  <section class="section is-alt" id="status">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Status</h2>
+      <p class="section-lead">
+        Tested in November 2026 on MobiLab's G1, with one gripper on the right wrist and the robot suspended from a gantry.
+      </p>
+      <div class="columns">
+        <div class="column">
+          <div class="status-card content">
+            <h3>Tested on our G1</h3>
+            <ul>
+              <li>The bridge runs on the G1's onboard computer and drives the gripper over DDS. State, hold and sweep worked over Wi-Fi (<time datetime="2026-11-04">2026-11-04</time>).</li>
+              <li>Teleoperation with a PICO controller worked (<time datetime="2026-11-05">2026-11-05</time>). It used the <a href="https://github.com/MOBILAB-UDESC/xr_teleoperate/tree/dex1-one-gripper" target="_blank" rel="noopener"><code>dex1-one-gripper</code> branch</a> of our xr_teleoperate fork, with upstream's trigger mapping.</li>
+              <li>An operator grasped, lifted and released an apple (<time datetime="2026-11-05">2026-11-05</time>).</li>
+              <li>The printed adapter fits the wrist clamp and held the gripper through these runs.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="column">
+          <div class="status-card is-open content">
+            <h3>Not yet verified</h3>
+            <ul>
+              <li>Play in the clamp with the clamp screws torqued.</li>
+              <li>Clearance between the adapter plate and the clamp cover.</li>
+              <li>Jaw orientation compared with a real <span class="nb">Dex1-1</span>. We inferred it from Unitree's URDF.</li>
+              <li>Cable routing through the full wrist range.</li>
+              <li>Two grippers at once, the left wrist, and teleoperation with the robot standing.</li>
+              <li>The new trigger and grip mapping (<a href="https://github.com/MOBILAB-UDESC/xr_teleoperate/commit/911063d" target="_blank" rel="noopener">911063d</a>) and the A-button start (<a href="https://github.com/MOBILAB-UDESC/xr_teleoperate/commit/74f303c" target="_blank" rel="noopener">74f303c</a>) in our xr_teleoperate fork. They pass their unit tests but have not been tried on hardware.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="section-note">
+        Upstream xr_teleoperate waits for both grippers before it starts. For a single Pinc'Open, see the <a href="#one-gripper">note in the bridge section</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Related projects -->
+  <section class="section" id="related">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Related projects</h2>
+      <div class="columns">
+        <div class="column">
+          <a class="card-link" href="https://github.com/pollen-robotics/PincOpen" target="_blank" rel="noopener">
+            <h3>Pinc'Open</h3>
+            <p>The original gripper: design, bill of materials and assembly guide.</p>
+            <span class="card-meta">Pollen Robotics</span>
+          </a>
+        </div>
+        <div class="column">
+          <a class="card-link" href="https://github.com/MOBILAB-UDESC/xr_teleoperate" target="_blank" rel="noopener">
+            <h3>xr_teleoperate</h3>
+            <p>Our fork of Unitree's XR teleoperation software.</p>
+            <span class="card-meta">MobiLab UDESC</span>
+          </a>
+        </div>
+        <div class="column">
+          <a class="card-link" href="https://github.com/MOBILAB-UDESC/g1-mujoco-real2sim" target="_blank" rel="noopener">
+            <h3>g1-mujoco-real2sim</h3>
+            <p>The Unitree G1 in MuJoCo for xr_teleoperate, with LeRobot recording.</p>
+            <span class="card-meta">MobiLab UDESC</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Citation -->
+  <section class="section is-alt" id="citation">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Citation</h2>
+      <div class="content measure">
+        <p>If you use the G1 adapter or the bridge, please cite this repository. Please also credit the original <a href="https://github.com/pollen-robotics/PincOpen" target="_blank" rel="noopener">Pinc'Open</a> by Pollen Robotics.</p>
+        <div class="bibtex-block">
+          <div class="bibtex-bar">
+            <span class="bibtex-label">BibTeX</span>
+            <button type="button" class="copy-bibtex-btn" id="copy-bibtex" title="Copy the BibTeX entry to the clipboard">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 448 512"><path d="M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z"/></svg>
+              <span class="copy-text">Copy</span>
+            </button>
+            <span class="is-sr-only" role="status" id="copy-status"></span>
+          </div>
+          <pre id="bibtex-code"><code>@misc{mobilab2026pincopeng1,
+  title        = {{Pinc'Open} on the {Unitree G1}: A Wrist Adapter and {Dex1} {DDS} Bridge},
+  author       = {{MobiLab UDESC}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/MOBILAB-UDESC/PincOpen}},
+  note         = {Autonomous Systems and Mobile Robotics Laboratory, Santa Catarina State University (UDESC). Fork of Pinc'Open by Pollen Robotics, \url{https://github.com/pollen-robotics/PincOpen}}
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Contact</h2>
+      <div class="content measure">
+        <p>
+          For questions about the G1 adapter, the bridge or the guides, <a href="https://mobilab.joinville.udesc.br/mobilab/contact" target="_blank" rel="noopener">contact MobiLab</a>. Pull requests are welcome at the <a href="https://github.com/MOBILAB-UDESC/PincOpen" target="_blank" rel="noopener">repository</a>. For questions about the gripper itself, see the <a href="https://github.com/pollen-robotics/PincOpen" target="_blank" rel="noopener">original project</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container is-max-desktop content">
+      <p class="footer-lab">
+        <strong><a href="https://mobilab.joinville.udesc.br" target="_blank" rel="noopener">MobiLab</a></strong>, the Autonomous Systems and Mobile Robotics Laboratory at Santa Catarina State University (UDESC), Joinville, Brazil.
+        <span class="footer-links"><a href="https://github.com/MOBILAB-UDESC/PincOpen" target="_blank" rel="noopener">GitHub</a> · <a href="https://mobilab.joinville.udesc.br/mobilab/contact" target="_blank" rel="noopener">Contact</a></span>
+      </p>
+      <p>
+        <a href="https://github.com/pollen-robotics/PincOpen" target="_blank" rel="noopener">Pinc'Open</a> was created by <a href="https://www.pollen-robotics.com" target="_blank" rel="noopener">Pollen Robotics</a>. The original design, this fork's additions and this website are licensed under <a rel="license noopener" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><span class="nb">CC BY-SA 4.0</span></a>, except for the third-party material listed in the <a href="https://github.com/MOBILAB-UDESC/PincOpen/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">third-party notices</a>. The G1 wrist plug comes from <a href="https://huggingface.co/datasets/lerobot/unitree-g1-hardware-modifications" target="_blank" rel="noopener">LeRobot's G1 hardware modifications</a> (Apache 2.0). That dataset's card reports that 4,379 vertices of its adapter coincide with Wuji Technology's G1 docking adapter (MIT) and that the two adapters have different mounting geometry.
+      </p>
+      <p>
+        This page is not affiliated with or endorsed by Pollen Robotics, Unitree Robotics, Hugging Face or Wuji Technology.
+      </p>
+      <p>
+        This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, which was adapted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page. Icons are from Font Awesome Free (CC BY 4.0). The typefaces are IBM Plex and Newsreader (SIL OFL 1.1). Colours, type and buttons follow <a href="https://mobilab.joinville.udesc.br" target="_blank" rel="noopener">MobiLab</a>'s own pages.
+      </p>
+    </div>
+  </footer>
+
+  <button type="button" class="scroll-to-top" id="scroll-to-top" title="Scroll to top" aria-label="Scroll to top">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 448 512"><path d="M240.971 130.524l194.343 194.343c9.373 9.373 9.373 24.569 0 33.941l-22.667 22.667c-9.357 9.357-24.522 9.375-33.901.04L224 227.495 69.255 381.516c-9.379 9.335-24.544 9.317-33.901-.04l-22.667-22.667c-9.373-9.373-9.373-24.569 0-33.941L207.03 130.525c9.372-9.373 24.568-9.373 33.941-.001z"/></svg>
+  </button>
+
+</body>
+</html>

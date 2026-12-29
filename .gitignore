@@ -1,4 +1,4 @@
-# Python environments (see dex1_bridge/README.md)
+# Python environments (see README.md, "Quick start"; .venv-cad is in docs/g1_wrist_interface.md)
 .venv/
 .venv-dex1/
 .venv-cad/
@@ -9,3 +9,9 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Full-size camera originals (about 200 MB); the website has compressed copies
+assets/videos/originals/
+
+# Work-in-progress CAD concepts (large, not published)
+cad/g1/concepts/
