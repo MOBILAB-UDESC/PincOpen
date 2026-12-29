@@ -1,37 +1,40 @@
 #!/usr/bin/env python3
-"""PincOpen <-> Unitree Dex1_1 DDS bridge.
+"""Pinc'Open <-> Unitree Dex1-1 DDS bridge.
 
-Makes a PincOpen gripper (Feetech STS3215) look like a Unitree Dex1_1 gripper on
-DDS, so clients written for the Dex1 (xr_teleoperate, unitree_IL_lerobot, ...)
-can drive it unchanged. It mirrors unitreerobotics/dex1_1_service:
+Makes a Pinc'Open gripper (Feetech STS3215) look like a Unitree Dex1-1 gripper on
+DDS, so clients written for the Dex1-1 (xr_teleoperate, unitree_lerobot, formerly
+unitree_IL_lerobot, ...) can drive it unchanged. It mirrors
+unitreerobotics/dex1_1_service:
 
   subscribes  rt/dex1/<side>/cmd    unitree_go MotorCmds_    (cmds[0].q)
   publishes   rt/dex1/<side>/state  unitree_go MotorStates_  (states[0].q, dq, tau_est)
 
-Position units follow the Dex1: q = 0 rad is closed, q = 5.4 rad is fully open.
+Position units follow the Dex1-1: q = 0 rad is closed, q = 5.4 rad is fully open.
 kp, kd, dq and tau in the command are ignored (the STS3215 runs its own
 position loop). When no command arrives for 1 s the gripper holds its current
-position, like the Dex1 service switching to brake mode.
+position, like the Dex1-1 service switching to brake mode.
 
 Usage:
-  python pincopen_dex1_server.py --calibrate            # once, gripper torque off
-  python pincopen_dex1_server.py --side right           # serve on DDS
+  python pincopen_dex1_server.py --port <port> --calibrate --motor-id <id>   # once, gripper torque off
+  python pincopen_dex1_server.py --port <port> --side right                  # serve on DDS
 """
 
 import argparse
 import json
 import logging
+import math
 import pathlib
 import signal
 import threading
 import time
 
-from feetech import STS3215, FeetechError, describe_error
+from feetech import STEPS_PER_TURN, STS3215, FeetechError, describe_error
 
 Q_OPEN = 5.4  # Dex1 travel from closed to fully open, in rad (xr_teleoperate LEFT_MAPPED_MAX)
 CMD_TIMEOUT_S = 1.0  # same as dex1_1_service's SubscriptionBase timeout
 STALL_TORQUE_NM = 2.94  # STS3215 at 12 V (30 kg.cm); only used to scale tau_est
-DEFAULT_PORT = "/dev/cu.usbmodem58CD1773071"
+MIN_TRAVEL_STEPS = 200  # closer than this, closed and open were recorded at the same place
+MAX_TRAVEL_STEPS = STEPS_PER_TURN // 2  # the stroke is well under half a turn; longer went through 4095 -> 0
 DEFAULT_CALIBRATION = pathlib.Path(__file__).with_name("calibration.json")
 
 log = logging.getLogger("pincopen_dex1")
@@ -41,10 +44,14 @@ class Calibration:
     """Linear map between Feetech steps and Dex1 q (0 = closed, Q_OPEN = open)."""
 
     def __init__(self, closed_raw, open_raw, motor_id):
-        if abs(closed_raw - open_raw) < 200:
+        travel = abs(open_raw - closed_raw)
+        if travel < MIN_TRAVEL_STEPS:
             raise ValueError(f"closed ({closed_raw}) and open ({open_raw}) positions are too close")
-        if not (0 <= closed_raw < 4096 and 0 <= open_raw < 4096):
-            raise ValueError("raw positions must be within 0..4095 (travel must not cross the wraparound)")
+        if not (0 <= closed_raw < STEPS_PER_TURN and 0 <= open_raw < STEPS_PER_TURN):
+            raise ValueError(f"raw positions must be within 0..{STEPS_PER_TURN - 1}")
+        if travel > MAX_TRAVEL_STEPS:
+            raise ValueError(f"closed ({closed_raw}) and open ({open_raw}) are more than half a turn apart: "
+                             "the travel crosses the 0/4095 wraparound, re-mount the horn near mid-range")
         self.closed_raw = closed_raw
         self.open_raw = open_raw
         self.motor_id = motor_id
@@ -69,6 +76,17 @@ class Calibration:
     def dq_from_speed(self, steps_per_s):
         return steps_per_s / self._steps_per_rad
 
+    def tau_from_load(self, load_permille):
+        """Feetech load as a torque with the sign of q (positive opens)."""
+        return math.copysign(1.0, self._steps_per_rad) * load_permille / 1000.0 * STALL_TORQUE_NM
+
+
+def open_motor(port, motor_id):
+    motor = STS3215(port, motor_id)
+    if not motor.ping():
+        raise SystemExit(f"No motor answering on id {motor_id} at {port}")
+    return motor
+
 
 def calibrate(args):
     motor_id = args.motor_id
@@ -77,9 +95,7 @@ def calibrate(args):
             motor_id = Calibration.load(args.calibration).motor_id  # recalibrating: keep the known id
         except (OSError, KeyError, ValueError):
             motor_id = 6  # PincOpen / SO-ARM100 convention
-    motor = STS3215(args.port, motor_id)
-    if not motor.ping():
-        raise SystemExit(f"No motor answering on id {motor_id} at {args.port}")
+    motor = open_motor(args.port, motor_id)
     motor.set_torque(False)
     input("Torque is off. Close the gripper fully by hand, then press Enter...")
     closed_raw = motor.read_state()[0]
@@ -116,8 +132,11 @@ class Bridge:
     def _on_cmd(self, msg):
         if not msg.cmds:
             return
+        q = msg.cmds[0].q
+        if math.isnan(q):  # can't be clamped to a position; ignoring it lets the timeout hold
+            return
         with self._cmd_lock:
-            self._cmd_q = msg.cmds[0].q
+            self._cmd_q = q
             self._cmd_time = time.monotonic()
 
     def _latest_cmd(self):
@@ -176,7 +195,7 @@ class Bridge:
             state = self.state_msg.states[0]
             state.q = self.cal.q_from_raw(raw)
             state.dq = self.cal.dq_from_speed(speed)
-            state.tau_est = load / 1000.0 * STALL_TORQUE_NM
+            state.tau_est = self.cal.tau_from_load(load)
             state.q_raw = float(raw)
             state.lost = lost
             self.state_pub.Write(self.state_msg)
@@ -197,9 +216,7 @@ def serve(args):
 
     calibration = Calibration.load(args.calibration)
     motor_id = args.motor_id if args.motor_id is not None else calibration.motor_id
-    motor = STS3215(args.port, motor_id)
-    if not motor.ping():
-        raise SystemExit(f"No motor answering on id {motor_id} at {args.port}")
+    motor = open_motor(args.port, motor_id)
     log.info("motor %d on %s, %d C, calibration closed=%d open=%d",
              motor_id, args.port, motor.read_temperature(), calibration.closed_raw, calibration.open_raw)
 
@@ -209,8 +226,9 @@ def serve(args):
     def stop(*_):
         bridge.running = False
 
-    signal.signal(signal.SIGINT, stop)
-    signal.signal(signal.SIGTERM, stop)
+    for name in ("SIGINT", "SIGTERM", "SIGHUP"):  # SIGHUP: terminal or SSH session closed; absent on Windows
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), stop)
     log.info("PincOpen Dex1 server started (Ctrl+C to stop)")
     try:
         bridge.run()
@@ -225,7 +243,8 @@ def serve(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--port", default=DEFAULT_PORT, help="Feetech adapter serial port")
+    parser.add_argument("--port", required=True,
+                        help="Feetech adapter serial port, e.g. /dev/ttyACM0 or /dev/cu.usbmodem*")
     parser.add_argument("--motor-id", type=int, help="Feetech id (default: from the calibration file)")
     parser.add_argument("--side", choices=["right", "left"], default="right", help="Dex1 topic side")
     parser.add_argument("-n", "--network", default=None, help="DDS network interface, e.g. eth0 (default: auto)")
